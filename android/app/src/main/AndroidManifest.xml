@@ -28,7 +28,6 @@
         <!-- Back must reach dispatchKeyEvent as a key (predictive back, the
              default from Android 16 for this targetSdk, would take it) -->
         <!-- One instance, never rebuilt for a screen or input change: the page keeps its state -->
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -71,7 +70,6 @@
              another once it is chosen in Settings (MainActivity: setHomeLogo). The activity itself is no entry here.
              An entry is never taken out: a device that had it on would be left with none, and no way to start the app. A
              logo that goes keeps its entry, with the first logo's pictures. -->
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.default"
             android:targetActivity=".MainActivity"
@@ -87,7 +85,6 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.classic"
             android:targetActivity=".MainActivity"
@@ -103,7 +100,6 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.fantasy"
             android:targetActivity=".MainActivity"
@@ -119,7 +115,6 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.glassheart"
             android:targetActivity=".MainActivity"
@@ -135,7 +130,6 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.ruby"
             android:targetActivity=".MainActivity"
@@ -151,7 +145,6 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.play"
             android:targetActivity=".MainActivity"
@@ -167,7 +160,6 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.playdark"
             android:targetActivity=".MainActivity"
@@ -183,7 +175,6 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.blaze"
             android:targetActivity=".MainActivity"
@@ -199,7 +190,6 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.redcrt"
             android:targetActivity=".MainActivity"
@@ -215,7 +205,6 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.chrome"
             android:targetActivity=".MainActivity"
@@ -231,7 +220,6 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.pixelplay"
             android:targetActivity=".MainActivity"
@@ -247,7 +235,6 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.starrynight"
             android:targetActivity=".MainActivity"
@@ -263,7 +250,6 @@
             </intent-filter>
         </activity-alias>
 
-        <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity-alias
             android:name="io.yash.meetube.tv.logo.vicecity"
             android:targetActivity=".MainActivity"
@@ -278,5 +264,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
+            <activity android:name=".LoginActivity" android:exported="false" android:screenOrientation="sensorLandscape" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
     </application>
 </manifest>
