@@ -110,20 +110,5 @@ public class LoginActivity extends Activity {
         }).start();
     }
     @Override public void onBackPressed() { finishAffinity(); }
-    public static void checkActive(final Activity act) {
-        final SharedPreferences p = act.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        final String code = p.getString("code", null);
-        if (code == null || code.isEmpty()) return;
-        new Thread(() -> {
-            try {
-                HttpURLConnection c = (HttpURLConnection) new URL(PANEL_URL).openConnection(); c.setRequestMethod("POST"); c.setConnectTimeout(8000); c.setDoOutput(true);
-                String q = "code=" + URLEncoder.encode(code, "UTF-8") + "&device_id=" + URLEncoder.encode(getDeviceId(act), "UTF-8");
-                try (OutputStream os = c.getOutputStream()) { os.write(q.getBytes("UTF-8")); }
-                InputStream is = c.getResponseCode() < 300 ? c.getInputStream() : c.getErrorStream(); StringBuilder sb = new StringBuilder();
-                if (is != null) try (BufferedReader br = new BufferedReader(new InputStreamReader(is, "UTF-8"))) { String l; while ((l = br.readLine()) != null) sb.append(l); }
-                JSONObject j = new JSONObject(sb.toString());
-                if (!j.optBoolean("ok", false)) { p.edit().remove("code").remove("expires_at").apply(); new Handler(Looper.getMainLooper()).post(() -> act.startActivity(new Intent(act, LoginActivity.class))); }
-            } catch (Exception ignored) {}
-        }).start();
-    }
+    public static void checkActive(final Activity a) { final SharedPreferences p = a.getSharedPreferences(PREFS, 0); String c = p.getString("code", ""); if (c.isEmpty()) return; new Thread(() -> { try { HttpURLConnection u = (HttpURLConnection) new URL(PANEL_URL).openConnection(); u.setRequestMethod("POST"); u.setDoOutput(true); u.getOutputStream().write(("code="+c+"&device_id="+getDeviceId(a)).getBytes()); BufferedReader r = new BufferedReader(new InputStreamReader(u.getInputStream())); String s = r.readLine(); if (s != null && s.contains("\"ok\":false")) { p.edit().clear().apply(); a.runOnUiThread(() -> a.startActivity(new Intent(a, LoginActivity.class))); } } catch (Exception ignored) {} }).start(); }
 }
