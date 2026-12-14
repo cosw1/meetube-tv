@@ -82,7 +82,7 @@ public class LoginActivity extends Activity {
         btnStates.addState(new int[]{android.R.attr.state_focused}, btnFocus); btnStates.addState(new int[]{}, btnNorm); btnConnect.setBackground(btnStates);
         card.addView(btnConnect, new LinearLayout.LayoutParams(-1, dp(52)));
         int maxW = Math.min(getResources().getDisplayMetrics().widthPixels - dp(48), dp(420));
-        center.addView(card, new LinearLayout.LayoutParams(maxW, -2)); setContentView(center);
+        center.addView(card, new LinearLayout.LayoutParams(maxW, -2)); FrameLayout root = new FrameLayout(this); root.setBackgroundColor(Color.BLACK); root.addView(center, new FrameLayout.LayoutParams(-1, -1)); setContentView(root);
         btnConnect.setOnClickListener(v -> connect()); inputCode.setOnEditorActionListener((v, id, ev) -> { connect(); return true; });
     }
     private void connect() {
