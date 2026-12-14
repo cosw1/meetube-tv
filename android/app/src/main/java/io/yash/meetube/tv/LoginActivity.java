@@ -110,36 +110,19 @@ public class LoginActivity extends Activity {
         }).start();
     }
     @Override public void onBackPressed() { finishAffinity(); }
-    public static void verifyRemote(final Activity act) {
+    public static void checkActive(final Activity act) {
         final SharedPreferences p = act.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         final String code = p.getString("code", null);
         if (code == null || code.isEmpty()) return;
-        final String devId = getDeviceId(act);
-        final String devName = "TV " + (Build.MODEL != null ? Build.MODEL : "AndroidTV");
         new Thread(() -> {
             try {
-                HttpURLConnection c = (HttpURLConnection) new URL(PANEL_URL).openConnection();
-                c.setRequestMethod("POST"); c.setConnectTimeout(8000); c.setReadTimeout(8000); c.setDoOutput(true);
-                c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-                String q = "code=" + URLEncoder.encode(code, "UTF-8") + "&device_id=" + URLEncoder.encode(devId, "UTF-8") + "&device_name=" + URLEncoder.encode(devName, "UTF-8");
+                HttpURLConnection c = (HttpURLConnection) new URL(PANEL_URL).openConnection(); c.setRequestMethod("POST"); c.setConnectTimeout(8000); c.setDoOutput(true);
+                String q = "code=" + URLEncoder.encode(code, "UTF-8") + "&device_id=" + URLEncoder.encode(getDeviceId(act), "UTF-8");
                 try (OutputStream os = c.getOutputStream()) { os.write(q.getBytes("UTF-8")); }
-                InputStream is = c.getResponseCode() < 300 ? c.getInputStream() : c.getErrorStream();
-                StringBuilder sb = new StringBuilder();
+                InputStream is = c.getResponseCode() < 300 ? c.getInputStream() : c.getErrorStream(); StringBuilder sb = new StringBuilder();
                 if (is != null) try (BufferedReader br = new BufferedReader(new InputStreamReader(is, "UTF-8"))) { String l; while ((l = br.readLine()) != null) sb.append(l); }
-                c.disconnect(); JSONObject j = new JSONObject(sb.toString());
-                if (!j.optBoolean("ok", false)) {
-                    String r = j.optString("reason", "");
-                    if ("blocked".equals(r) || "expired".equals(r) || "not_found".equals(r) || "device_limit".equals(r)) {
-                        p.edit().remove("code").remove("expires_at").apply();
-                        new Handler(Looper.getMainLooper()).post(() -> {
-                            Toast.makeText(act, "blocked".equals(r) ? "Codigo bloqueado" : "Codigo vencido", Toast.LENGTH_LONG).show();
-                            act.startActivity(new Intent(act, LoginActivity.class));
-                        });
-                    }
-                } else {
-                    String exp = j.optString("expires_at", j.optString("fecha_vencimiento", ""));
-                    if (!exp.isEmpty()) p.edit().putString("expires_at", exp).apply();
-                }
+                JSONObject j = new JSONObject(sb.toString());
+                if (!j.optBoolean("ok", false)) { p.edit().remove("code").remove("expires_at").apply(); new Handler(Looper.getMainLooper()).post(() -> act.startActivity(new Intent(act, LoginActivity.class))); }
             } catch (Exception ignored) {}
         }).start();
     }

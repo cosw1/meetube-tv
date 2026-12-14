@@ -1280,8 +1280,5 @@ public class MainActivity extends Activity {
             return most;
         }
     }
-    @Override protected void onResume() {
-        super.onResume();
-        if (!LoginActivity.isLoggedIn(this)) { startActivity(new Intent(this, LoginActivity.class)); } else { LoginActivity.verifyRemote(this); }
-    }
+    @Override protected void onResume() { super.onResume(); if (!LoginActivity.isLoggedIn(this)) startActivity(new Intent(this, LoginActivity.class)); else LoginActivity.checkActive(this); }
 }
