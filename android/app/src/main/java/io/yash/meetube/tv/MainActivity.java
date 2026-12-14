@@ -137,6 +137,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (!LoginActivity.isLoggedIn(this)) { startActivity(new Intent(this, LoginActivity.class)); finish(); return; }
         if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
             // DevTools over adb
             WebView.setWebContentsDebuggingEnabled(true);
