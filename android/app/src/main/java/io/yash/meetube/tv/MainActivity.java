@@ -263,7 +263,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onResume() {
-        super.onResume();
+        super.onResume(); if (!LoginActivity.isLoggedIn(this)) startActivity(new Intent(this, LoginActivity.class)); else LoginActivity.checkActive(this);
         // (back from whatever was over the app, speech recognition too)
         listening = false;
         leaving = false;
@@ -1280,5 +1280,4 @@ public class MainActivity extends Activity {
             return most;
         }
     }
-    @Override protected void onResume() { super.onResume(); if (!LoginActivity.isLoggedIn(this)) startActivity(new Intent(this, LoginActivity.class)); else LoginActivity.checkActive(this); }
 }
