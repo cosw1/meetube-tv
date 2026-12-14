@@ -104,7 +104,7 @@ public class LoginActivity extends Activity {
             final String fErr = err, fOk = ok, fExp = exp;
             new Handler(Looper.getMainLooper()).post(() -> {
                 loading = false; btnConnect.setEnabled(true); progressBar.setVisibility(View.GONE);
-                if (fOk != null) { getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("code", code).putString("expires_at", fExp).apply(); statusText.setTextColor(Color.parseColor("#4CAF5C")); statusText.setText(fOk); statusText.setVisibility(View.VISIBLE); Toast.makeText(this, fOk, Toast.LENGTH_LONG).show(); new Handler(Looper.getMainLooper()).postDelayed(() -> { startActivity(new Intent(this, MainActivity.class)); finish(); }, 1200); }
+                if (fOk != null) { getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("code", code).putString("expires_at", fExp).apply(); statusText.setTextColor(Color.parseColor("#4CAF5C")); statusText.setText(fOk); statusText.setVisibility(View.VISIBLE); Toast.makeText(this, fOk, Toast.LENGTH_LONG).show(); new Handler(Looper.getMainLooper()).postDelayed(() -> { finish(); }, 1200); }
                 else { statusText.setTextColor(Color.parseColor("#FF5252")); statusText.setText(fErr); statusText.setVisibility(View.VISIBLE); }
             });
         }).start();
