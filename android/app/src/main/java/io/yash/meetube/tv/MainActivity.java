@@ -263,7 +263,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onResume() {
-        super.onResume(); if (!LoginActivity.isLoggedIn(this)) startActivity(new Intent(this, LoginActivity.class)); else LoginActivity.checkActive(this);
+        super.onResume(); if (!LoginActivity.isLoggedIn(this)) startActivity(new Intent(this, LoginActivity.class)); else { LoginActivity.checkActive(this); android.content.SharedPreferences sp = getSharedPreferences("mytube_login", 0); if (web != null) web.evaluateJavascript("window.__MT_CODE='" + sp.getString("code", "---") + "';window.__MT_EXP='" + sp.getString("expires_at", "Activo") + "';", null); }
         // (back from whatever was over the app, speech recognition too)
         listening = false;
         leaving = false;
