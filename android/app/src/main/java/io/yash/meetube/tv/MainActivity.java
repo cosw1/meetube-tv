@@ -263,7 +263,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onResume() {
-        super.onResume(); if (!LoginActivity.isLoggedIn(this)) startActivity(new Intent(this, LoginActivity.class)); else { LoginActivity.checkActive(this); new android.os.Handler().postDelayed(() -> { android.content.SharedPreferences s2 = getSharedPreferences("mytube_login", 0); if (web != null) web.evaluateJavascript("window.__MT_CODE='" + s2.getString("code", "---") + "';window.__MT_EXP='" + s2.getString("expires_at", "Activo") + "';", null); }, 2000); android.content.SharedPreferences sp = getSharedPreferences("mytube_login", 0); if (web != null) web.evaluateJavascript("window.__MT_CODE='" + sp.getString("code", "---") + "';window.__MT_EXP='" + sp.getString("expires_at", "Activo") + "';", null); }
+        super.onResume(); if (!LoginActivity.isLoggedIn(this)) startActivity(new Intent(this, LoginActivity.class)); else { LoginActivity.checkActive(this); new android.os.Handler().postDelayed(new Runnable() { public void run() { android.content.SharedPreferences s2 = getSharedPreferences("mytube_login", 0); if (web != null) web.evaluateJavascript("window.__MT_CODE='" + s2.getString("code", "---") + "';window.__MT_EXP='" + s2.getString("expires_at", "Activo") + "';", null); new android.os.Handler().postDelayed(this, 3000); } }, 1500); android.content.SharedPreferences sp = getSharedPreferences("mytube_login", 0); if (web != null) web.evaluateJavascript("window.__MT_CODE='" + sp.getString("code", "---") + "';window.__MT_EXP='" + sp.getString("expires_at", "Activo") + "';", null); }
         // (back from whatever was over the app, speech recognition too)
         listening = false;
         leaving = false;
