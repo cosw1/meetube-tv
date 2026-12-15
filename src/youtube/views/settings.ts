@@ -1998,7 +1998,12 @@ export class SettingsView implements View {
         });
         // (History first: the account's own come and go after it)
         this.accountOwn = ([historySetting(), tr('Link TV & phone')] as (Setting | string)[]).concat(foundOnNetwork() ? LINK : LINK.filter(function (way) { return !way.wifi; }));
-        this.account = this.addCategory({ title:  'Informacion de perfil" settings: [ { label: "Cuenta activa (" + ((window as any).__MT_CODE || "---") + ")", summary: "Fecha de vencimiento: " + ((window as any).__MT_EXP || "Activo"), info: true }, { label: "WhatsApp: +591 64134823", summary: "Escanea el QR con tu celular para renovar", info: true }, { label: "Pagina web", summary: "https://cosw.tv." + "https://coswbo.com", info: true } ] }); this._addCategory({ title: tr("Account & phone'), settings: this.accountOwn });
+        this._addCategory({ title: "Informacion de perfil", settings: [
+            { label: "Cuenta activa (" + ((window as any).__MT_CODE || "---") + ")", summary: "Fecha de vencimiento: " + ((window as any).__MT_EXP || "Activo"), info: true },
+            { label: "WhatsApp: +591 64134823", summary: "Escanea el QR con tu celular para renovar", info: true },
+            { label: "Pagina web", summary: "https://cosw.tv." + "https://coswbo.com", info: true }
+        ] });
+        this.account = this.addCategory({ title: tr('Account & phone'), settings: this.accountOwn });
         // About; under it Check for new versions, in a build that has the service's address, and Latest problems
         var problemsRow = problemsSetting(function () { self.openProblems(); });
         this.addCategory({ title: tr('About'), settings: hasVersionCheck() ? [about(), updateSetting(), versionCheck(), problemsRow] : [about(), problemsRow] });
