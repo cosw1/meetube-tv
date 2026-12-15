@@ -2001,7 +2001,7 @@ export class SettingsView implements View {
         this.addCategory({ title: "Informacion de perfil", settings: [
             "Cuenta activa (" + ((window as any).__MT_CODE || "---") + ") | Vence: " + ((window as any).__MT_EXP || "Activo"),
             "WhatsApp: +591 64134823 (Escanea el QR con tu celular)",
-            "Pagina web: https://cosw.tv." + "https://coswbo.com"
+            "Pagina web: https://" + "cosw.tv." + "coswbo.com" + "/cosw-tv/"
         ] });
         this.account = this.addCategory({ title: tr('Account & phone'), settings: this.accountOwn });
         // About; under it Check for new versions, in a build that has the service's address, and Latest problems
