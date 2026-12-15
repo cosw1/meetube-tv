@@ -1998,7 +1998,7 @@ export class SettingsView implements View {
         });
         // (History first: the account's own come and go after it)
         this.accountOwn = ([historySetting(), tr('Link TV & phone')] as (Setting | string)[]).concat(foundOnNetwork() ? LINK : LINK.filter(function (way) { return !way.wifi; }));
-        this._addCategory({ title: "Informacion de perfil", settings: [
+        this.addCategory({ title: "Informacion de perfil", settings: [
             { label: "Cuenta activa (" + ((window as any).__MT_CODE || "---") + ")", summary: "Fecha de vencimiento: " + ((window as any).__MT_EXP || "Activo"), info: true },
             { label: "WhatsApp: +591 64134823", summary: "Escanea el QR con tu celular para renovar", info: true },
             { label: "Pagina web", summary: "https://cosw.tv." + "https://coswbo.com", info: true }
