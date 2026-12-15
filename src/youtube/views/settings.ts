@@ -2010,7 +2010,7 @@ export class SettingsView implements View {
         this.drawFocus();
         // A logo that changes while a grid of logos shows (one chosen or removed, the account's picture come in,
         // another account): its tiles and ticks anew, the focus where it was
-        drawLogo(function () { setTimeout(() => { const p = document.querySelector(".yt-settings-panel, [class*="settings"]"); if (p && p.textContent && p.textContent.includes("WhatsApp: +591")) { if (!document.getElementById("mt-qr-box")) { const d = document.createElement("div"); d.id = "mt-qr-box"; d.style.cssText = "margin-top:16px;text-align:center;"; d.innerHTML = "<img src="./qr.jpg" style="width:210px;height:210px;border-radius:16px;background:white;padding:8px;" />"; p.appendChild(d); } } else { const old = document.getElementById("mt-qr-box"); if (old) old.remove(); } }, 50);
+        drawLogo(function () { setTimeout(() => { const p = document.querySelector(".yt-settings-panel"); if (p && p.textContent && p.textContent.indexOf("591 64134823") !== -1) { if (!document.getElementById("mt-qr")) { const img = document.createElement("img"); img.id = "mt-qr"; img.src = "./qr.jpg"; img.width = 210; img.style.marginTop = "16px"; img.style.borderRadius = "14px"; p.appendChild(img); } } else { const o = document.getElementById("mt-qr"); if (o) o.remove(); } }, 80);
             if (self.shown && !self.openPage() && self.drawn && self.drawn.grid) {
                 self.drawPanel(true);
             }
