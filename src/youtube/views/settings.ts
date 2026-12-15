@@ -2005,7 +2005,7 @@ export class SettingsView implements View {
             "Web: https://cosw.tv." + "https://coswbo.com"
         ] });
         setInterval(() => {
-            const sel = Array.from(document.querySelectorAll("[class*=selected],[class*=focused],[aria-selected=true],.focused,.selected")).map(e => (e.textContent || "").toLowerCase()).join(" ");
+            const els = document.querySelectorAll("[class*=selected],[class*=focused],[aria-selected=true],.focused,.selected"); let sel = ""; for (let i = 0; i < els.length; i++) sel += " " + (els[i].textContent || "").toLowerCase();
             const act = (document.activeElement && document.activeElement.textContent || "").toLowerCase();
             const on = (sel.indexOf("informacion de perfil") !== -1 || act.indexOf("informacion de perfil") !== -1) && !document.hidden;
             let c = document.getElementById("cosw-card");
