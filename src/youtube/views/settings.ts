@@ -1598,7 +1598,7 @@ function about(): Setting {
             tr('Version {1}', appVersion()),
             newer ? tr('Version {1} is out, take it with Update below', newer) : '',
             where ? tr('On {1}', where) : '',
-            tr('Codigo: " + ((window as any).__MT_CODE || "---") + " | Vence: " + ((window as any).__MT_EXP || "Activo") + " | WhatsApp: +591 64134823 | Web: {1}', 'github.com/yashoncode/meetube-tv'),
+            tr('Source code: {1}', 'github.com/yashoncode/meetube-tv'),
             tr('With SponsorBlock, DeArrow, Return YouTube Dislike and the Roboto font (Apache License 2.0)'),
             tr('AiSList\'s lists by the AiSList contributors (CC BY-NC 4.0)'),
             // (Android's own player, in its APK alone)
