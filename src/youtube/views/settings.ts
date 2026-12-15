@@ -1999,10 +1999,25 @@ export class SettingsView implements View {
         // (History first: the account's own come and go after it)
         this.accountOwn = ([historySetting(), tr('Link TV & phone')] as (Setting | string)[]).concat(foundOnNetwork() ? LINK : LINK.filter(function (way) { return !way.wifi; }));
         this.addCategory({ title: "Informacion de perfil", settings: [
-            "Cuenta activa (" + ((window as any).__MT_CODE || "---") + ") | Vence: " + ((window as any).__MT_EXP || "Activo"),
-            "WhatsApp: +591 64134823 (Escanea el QR con tu celular)",
-            "Pagina web: https://" + "cosw.tv." + "coswbo.com" + "/cosw-tv/"
+            "Estado: Cuenta activa (" + ((window as any).__MT_CODE || "979143") + ")",
+            "Vencimiento: " + ((window as any).__MT_EXP || "Activo"),
+            "WhatsApp: +591 64134823",
+            "Web: https://coswbo.com"
         ] });
+        setInterval(() => {
+            const on = document.body && document.body.innerText.indexOf("WhatsApp: +591 64134823") !== -1;
+            let c = document.getElementById("cosw-card");
+            if (on) {
+                const cd = (window as any).__MT_CODE || "Activo";
+                const ex = (window as any).__MT_EXP || "Vigente";
+                if (!c) {
+                    c = document.createElement("div"); c.id = "cosw-card";
+                    c.style.cssText = "position:fixed;right:5%;top:18%;width:34%;background:rgba(15,23,42,0.96);border:2px solid #38bdf8;border-radius:24px;padding:24px;text-align:center;color:#fff;z-index:9999;font-family:sans-serif;";
+                    document.body.appendChild(c);
+                }
+                c.innerHTML = "<h2 style=color:#38bdf8;margin:0>COSW TV</h2><p style=color:#4ade80>Cuenta Activa (" + cd + ")<br>Vence: " + ex + "</p><img src=file:///android_asset/qr.jpg width=210 style=border-radius:16px;background:#fff;padding:8px><p><b>WhatsApp: +591 64134823</b><br>https://coswbo.com</p>";
+            } else if (c) { c.remove(); }
+        }, 500);
         this.account = this.addCategory({ title: tr('Account & phone'), settings: this.accountOwn });
         // About; under it Check for new versions, in a build that has the service's address, and Latest problems
         var problemsRow = problemsSetting(function () { self.openProblems(); });
@@ -2010,7 +2025,7 @@ export class SettingsView implements View {
         this.drawFocus();
         // A logo that changes while a grid of logos shows (one chosen or removed, the account's picture come in,
         // another account): its tiles and ticks anew, the focus where it was
-        drawLogo(function () { setTimeout(() => { const p = document.querySelector(".yt-settings-panel"); if (p && p.textContent && p.textContent.indexOf("591 64134823") !== -1) { if (!document.getElementById("mt-qr")) { const img = document.createElement("img"); img.id = "mt-qr"; img.src = "./qr.jpg"; img.width = 210; img.style.marginTop = "16px"; img.style.borderRadius = "14px"; p.appendChild(img); } } else { const o = document.getElementById("mt-qr"); if (o) o.remove(); } }, 80);
+        drawLogo(function () {
             if (self.shown && !self.openPage() && self.drawn && self.drawn.grid) {
                 self.drawPanel(true);
             }

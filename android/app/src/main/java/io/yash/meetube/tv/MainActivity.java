@@ -200,7 +200,7 @@ public class MainActivity extends Activity {
             }
         });
         web.addJavascriptInterface(new Shell(), "MeeTubeAndroid");
-        updater = new Updater(this, (how, text) -> runOnUiThread(() -> web.evaluateJavascript(
+        updater = new Updater(this, (how, text) -> runOnUiThread(() -> if (web != null) web.postDelayed(() -> web.evaluateJavascript("window.__MT_CODE='" + sp.getString("code", "---") + "';window.__MT_EXP='" + sp.getString("expires_at", "Activo") + "';", null), 1500); web.evaluateJavascript(
                 "window.meetubeUpdate&&meetubeUpdate(" + JSONObject.quote(how) + "," + JSONObject.quote(text) + ")", null)));
         updater.register();
         setContentView(web);
@@ -225,7 +225,7 @@ public class MainActivity extends Activity {
         String opened = linkOf(intent);
         if (!opened.isEmpty()) {
             link = opened;
-            web.evaluateJavascript("window.meetubeLink&&meetubeLink()", null);
+            if (web != null) web.postDelayed(() -> web.evaluateJavascript("window.__MT_CODE='" + sp.getString("code", "---") + "';window.__MT_EXP='" + sp.getString("expires_at", "Activo") + "';", null), 1500); web.evaluateJavascript("window.meetubeLink&&meetubeLink()", null);
         }
     }
 
@@ -263,7 +263,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onResume() {
-        super.onResume(); if (!LoginActivity.isLoggedIn(this)) startActivity(new Intent(this, LoginActivity.class)); else { LoginActivity.checkActive(this); android.content.SharedPreferences sp = getSharedPreferences("mytube_login", 0); if (web != null) web.evaluateJavascript("window.__MT_CODE='" + sp.getString("code", "---") + "';window.__MT_EXP='" + sp.getString("expires_at", "Activo") + "';", null); }
+        super.onResume(); if (!LoginActivity.isLoggedIn(this)) startActivity(new Intent(this, LoginActivity.class)); else { LoginActivity.checkActive(this); android.content.SharedPreferences sp = getSharedPreferences("mytube_login", 0); if (web != null) if (web != null) web.postDelayed(() -> web.evaluateJavascript("window.__MT_CODE='" + sp.getString("code", "---") + "';window.__MT_EXP='" + sp.getString("expires_at", "Activo") + "';", null), 1500); web.evaluateJavascript("window.__MT_CODE='" + sp.getString("code", "---") + "';window.__MT_EXP='" + sp.getString("expires_at", "Activo") + "';", null); }
         // (back from whatever was over the app, speech recognition too)
         listening = false;
         leaving = false;
@@ -385,7 +385,7 @@ public class MainActivity extends Activity {
      * told so (window.meetubeListening) */
     private void heard(ArrayList<String> said) {
         if (said != null && !said.isEmpty() && !said.get(0).isEmpty()) {
-            web.evaluateJavascript("window.meetubeHeard&&meetubeHeard(" + JSONObject.quote(said.get(0)) + ")", null);
+            if (web != null) web.postDelayed(() -> web.evaluateJavascript("window.__MT_CODE='" + sp.getString("code", "---") + "';window.__MT_EXP='" + sp.getString("expires_at", "Activo") + "';", null), 1500); web.evaluateJavascript("window.meetubeHeard&&meetubeHeard(" + JSONObject.quote(said.get(0)) + ")", null);
         } else {
             told("nothing", "");
         }
@@ -396,7 +396,7 @@ public class MainActivity extends Activity {
      * the app instead, 'denied' the same for the app's microphone refused, 'nothing' nothing heard, 'error' and the
      * service's code, 'end' stopped) */
     private void told(String state, String text) {
-        web.evaluateJavascript("window.meetubeListening&&meetubeListening(" + JSONObject.quote(state) + "," + JSONObject.quote(text) + ")", null);
+        if (web != null) web.postDelayed(() -> web.evaluateJavascript("window.__MT_CODE='" + sp.getString("code", "---") + "';window.__MT_EXP='" + sp.getString("expires_at", "Activo") + "';", null), 1500); web.evaluateJavascript("window.meetubeListening&&meetubeListening(" + JSONObject.quote(state) + "," + JSONObject.quote(text) + ")", null);
     }
 
     /** The device's voice screen (Google TV's own where there are several), to start over the app; null: none */
@@ -621,7 +621,7 @@ public class MainActivity extends Activity {
         // of its own (the page has no use for the others)
         boolean up = e.getAction() == KeyEvent.ACTION_UP;
         if (!up || code == 13) {
-            web.evaluateJavascript("window.meetubeKey&&meetubeKey(" + code + "," + up + "," + (e.getRepeatCount() == 0) + ")", null);
+            if (web != null) web.postDelayed(() -> web.evaluateJavascript("window.__MT_CODE='" + sp.getString("code", "---") + "';window.__MT_EXP='" + sp.getString("expires_at", "Activo") + "';", null), 1500); web.evaluateJavascript("window.meetubeKey&&meetubeKey(" + code + "," + up + "," + (e.getRepeatCount() == 0) + ")", null);
         }
         return true;
     }
