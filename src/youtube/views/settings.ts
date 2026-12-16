@@ -2004,15 +2004,10 @@ export class SettingsView implements View {
             const nodes = document.querySelectorAll("div, span, p");
             for (let i = 0; i < nodes.length; i++) {
                 const n = nodes[i] as HTMLElement;
-                if (n.children.length === 0 && n.textContent && ((n.textContent.indexOf("COSW_PROFILE_MARKER") !== -1 && (n.style.opacity = "0") === "0") && (n.style.opacity = "0") === "0") && n.id !== "cosw-wa") {
-                    const r = n.getBoundingClientRect();
-                    if (r.width > 0 && r.height > 0 && r.left > 0 && r.left < window.innerWidth) { vis = true; break; }
-                }
-            }
-            let c = document.getElementById("cosw-card");
-            if (vis) {
-                const cd = (window as any).__MT_CODE || "979143";
-                const ex = (window as any).__MT_EXP || "Activo";
+        setInterval(() => {
+            const act = document.activeElement;
+            const actTxt = act ? (act.textContent || "") : "";
+            const vis = actTxt.indexOf("COSW_PROFILE_MARKER") !== -1;
                 if (!c) {
                     c = document.createElement("div"); c.id = "cosw-card";
                     c.style.cssText = "position:fixed;left:32%;right:3%;top:11%;width:65%;height:78%;background:#0b1120;border:2px solid #38bdf8;border-radius:26px;padding:28px;text-align:center;color:#fff;z-index:99999;font-family:sans-serif;box-shadow:0 25px 60px rgba(0,0,0,0.92);display:flex;flex-direction:column;justify-content:center;align-items:center;";
