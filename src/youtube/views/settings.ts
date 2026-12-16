@@ -1998,7 +1998,7 @@ export class SettingsView implements View {
         });
         // (History first: the account's own come and go after it)
         this.accountOwn = ([historySetting(), tr('Link TV & phone')] as (Setting | string)[]).concat(foundOnNetwork() ? LINK : LINK.filter(function (way) { return !way.wifi; }));
-        this.addCategory({ title: "Informacion de perfil", settings: [{ label: "COSW_QR_SLOT" }] });
+        this.addCategory({ title: "Informacion de perfil", settings: [{ label: "COSW_QR_SLOT", summary: "Cosw TV", picture: "" }] });
         setInterval(() => {
             const act = document.activeElement;
             const actTxt = act ? (act.textContent || "") : "";
